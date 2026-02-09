@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcos Heitor Medina | Software Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --accent: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.4);
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        /* Tipografia de Impacto */
+        .title-main {
+            font-size: clamp(2.5rem, 12vw, 8rem);
+            font-weight: 800;
+            line-height: 0.85;
+            letter-spacing: -0.05em;
+        }
+
+        /* IFPI Destaque */
+        .ifpi-label {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            gap: 10px;
+        }
+
+        .ifpi-logo {
+            height: 20px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .lab-logo {
+            height: 40px;
+            width: auto;
+            margin-bottom: 15px;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .skill-node {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.01);
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .skill-node:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .nav-link {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+
+        .nav-link:hover { opacity: 1; }
+
+        section {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Scroll Smooth */
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #222; }
+    </style>
+</head>
+<body>
+
+    <canvas id="void-canvas"></canvas>
+
+    <!-- Header Discreto -->
+    <header class="fixed top-0 w-full z-50 px-10 py-10 flex justify-end items-center pointer-events-none">
+        <nav class="hidden md:flex space-x-12 pointer-events-auto">
+            <a href="#sobre" class="nav-link">Perfil</a>
+            <a href="#stack" class="nav-link">Tecnologias</a>
+            <a href="#experiencia" class="nav-link">Percurso</a>
+            <a href="#footer" class="nav-link">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col justify-center px-8 md:px-20 pt-20">
+        <div class="max-w-7xl">
+            <div class="ifpi-label stagger-hero">
+                <img src="https://i.imgur.com/Yd0MVEj.png" alt="Logo IFPI" class="ifpi-logo">
+                Instituto Federal do Piauí • IFPI
+            </div>
+            <h1 class="title-main stagger-hero">MARCOS<br>HEITOR<br>MEDINA</h1>
+            <p class="max-w-xl mt-10 text-lg font-light opacity-40 leading-relaxed stagger-hero">
+                Desenvolvedor em formação focado na criação de interfaces modernas com React e análise de dados. 
+                Estudante de Informática dedicado à engenharia de software e inovação digital.
+            </p>
+        </div>
+    </section>
+
+    <!-- Sobre & Stack -->
+    <section id="sobre" class="py-32 px-8 md:px-20 border-t border-white/5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div class="reveal">
+                <span class="text-[10px] uppercase tracking-[0.5em] text-white/20 mb-8 block">01 / Resumo</span>
+                <h2 class="text-3xl font-light leading-snug">
+                    Combinando a base técnica sólida do <span class="font-bold">IFPI</span> com a agilidade do desenvolvimento <span class="opacity-50 italic">Frontend moderno</span>.
+                </h2>
+            </div>
+            
+            <div id="stack" class="reveal">
+                <span class="text-[10px] uppercase tracking-[0.5em] text-white/20 mb-8 block">02 / Tecnologias</span>
+                <div class="flex flex-wrap gap-3">
+                    <span class="skill-node">React.js</span>
+                    <span class="skill-node">JavaScript (ES6+)</span>
+                    <span class="skill-node">HTML5 & CSS3</span>
+                    <span class="skill-node">Python</span>
+                    <span class="skill-node">Data Science</span>
+                    <span class="skill-node">Git</span>
+                    <span class="skill-node">Tailwind CSS</span>
+                    <span class="skill-node">Lógica de Progr.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiência -->
+    <section id="experiencia" class="py-32 px-8 md:px-20 border-t border-white/5 bg-white/[0.005]">
+        <div class="container mx-auto">
+            <span class="text-[10px] uppercase tracking-[0.5em] text-white/20 mb-16 block">03 / Experiência</span>
+            
+            <div class="glass-card reveal">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <img src="https://i.imgur.com/x5EGuXQ.png" alt="Logo GrunaLabs" class="lab-logo">
+                        <h3 class="text-2xl font-semibold mb-2">Estágio em Informática</h3>
+                        <p class="text-white/40 uppercase tracking-widest text-xs">GrunaLabs • Pesquisa e Inovação</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-right">
+                        <p class="text-sm font-light">Teresina, PI</p>
+                        <p class="text-[10px] opacity-20 uppercase tracking-widest">2024 — Presente</p>
+                    </div>
+                </div>
+                <div class="mt-10 max-w-2xl text-sm font-light leading-relaxed opacity-50">
+                    Atuação direta no apoio a projetos tecnológicos, organização de processos e imersão em desenvolvimento de software e ciência de dados aplicada.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formação em Destaque -->
+    <section class="py-32 px-8 md:px-20 border-t border-white/5">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="glass-card reveal">
+                    <span class="text-[10px] uppercase tracking-[0.5em] text-[#4facfe] mb-6 block">Educação Principal</span>
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://i.imgur.com/Yd0MVEj.png" alt="Logo IFPI" class="h-8 w-auto filter brightness-0 invert">
+                        <h4 class="text-xl font-bold uppercase">Ensino Médio Integrado em Informática</h4>
+                    </div>
+                    <p class="text-white/60 mb-8">IFPI Campus Teresina Central</p>
+                    <p class="text-[10px] tracking-widest opacity-30">2025 — 2027 • EM CURSO</p>
+                </div>
+                <div class="glass-card reveal">
+                    <span class="text-[10px] uppercase tracking-[0.5em] text-white/30 mb-6 block">Especialização</span>
+                    <h4 class="text-xl font-bold mb-2 uppercase">Python para Ciência de Dados</h4>
+                    <p class="text-white/60 mb-8">Certificação Codecademy</p>
+                    <p class="text-[10px] tracking-widest opacity-30">COMPLETADO</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé & Contacto Reservado -->
+    <footer id="footer" class="py-20 px-8 md:px-20 border-t border-white/10 bg-white text-black">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-5xl md:text-8xl font-extrabold tracking-tighter leading-none mb-8">VAMOS<br>CONVERSAR.</h2>
+                    <p class="text-sm font-medium opacity-60 uppercase tracking-widest">Marcos Heitor Medina • Teresina, PI</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs uppercase tracking-[0.4em] opacity-30 mb-4">Canal de Contacto</p>
+                    <a href="mailto:marcosheeitor2@gmail.com" class="text-2xl md:text-4xl font-bold hover:opacity-50 transition-opacity border-b-4 border-black">marcosheeitor2@gmail.com</a>
+                </div>
+            </div>
+            <div class="mt-32 pt-10 border-t border-black/10 flex justify-between items-center text-[9px] uppercase tracking-[0.5em] opacity-40">
+                <span>&copy; 2024 MH Medina</span>
+                <span>IFPI Teresina</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & Interação -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Canvas Background Minimalista
+        const canvas = document.getElementById('void-canvas');
+        const ctx = canvas.getContext('2d');
+        let dots = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            dots = [];
+            for(let i=0; i<40; i++) {
+                dots.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.2,
+                    vy: (Math.random() - 0.5) * 0.2
+                });
+            }
+        }
+
+        function renderCanvas() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(255,255,255,0.1)";
+            dots.forEach(d => {
+                d.x += d.vx; d.y += d.vy;
+                if(d.x < 0 || d.x > canvas.width) d.vx *= -1;
+                if(d.y < 0 || d.y > canvas.height) d.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, 1, 0, Math.PI*2);
+                ctx.fill();
+            });
+            requestAnimationFrame(renderCanvas);
+        }
+
+        // Animações GSAP
+        function initGSAP() {
+            // Hero
+            gsap.from(".stagger-hero", {
+                y: 80, opacity: 0, duration: 1.5, stagger: 0.15, ease: "expo.out", delay: 0.4
+            });
+
+            // Revelações no Scroll
+            gsap.utils.toArray(".reveal").forEach(el => {
+                gsap.from(el, {
+                    scrollTrigger: { trigger: el, start: "top 90%" },
+                    y: 40, opacity: 0, duration: 1, ease: "power3.out"
+                });
+            });
+
+            // Parallax do Título com o Rato
+            window.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 30;
+                const y = (e.clientY / window.innerHeight - 0.5) * 30;
+                gsap.to(".title-main", { x: x * 0.3, y: y * 0.3, duration: 1.5, ease: "power2.out" });
+            });
+        }
+
+        window.onload = () => {
+            initCanvas();
+            renderCanvas();
+            initGSAP();
+        };
+
+        window.onresize = initCanvas;
+    </script>
+</body>
+</html>
